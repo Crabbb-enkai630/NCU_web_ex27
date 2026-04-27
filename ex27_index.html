@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>web_ex27</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            background-color: #4dabf7; /* 藍色背景 */
+            font-family: Arial, sans-serif;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 15px;
+            border-radius: 10px;
+        }
+
+        /* 上方綠色大區塊 */
+        .header-block {
+            background-color: #a9d08e;
+            height: 150px;
+            margin-bottom: 15px;
+            border-radius: 5px;
+        }
+
+        /* 中間藍綠色區塊容器 */
+        .mid-section {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .mid-block {
+            background-color: #00b0f0;
+            height: 80px;
+            flex: 1 1 calc(33.33% - 10px); /* 預設三欄 */
+            border-radius: 5px;
+        }
+
+        /* 下方灰色小區塊容器 */
+        .bottom-section {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .small-block {
+            background-color: #e7e6e6;
+            height: 50px;
+            flex: 1 1 calc(25% - 10px); /* 預設四欄 */
+            border-radius: 5px;
+        }
+
+        /* 關鍵：當寬度小於 480px 時切換佈局 */
+        @media screen and (max-width: 480px) {
+            .mid-block {
+                flex: 1 1 100%; /* 變回單欄垂直排列 */
+            }
+
+            .small-block {
+                flex: 1 1 calc(50% - 10px); /* 變回兩欄排列 */
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="header-block"></div>
+
+        <div class="mid-section">
+            <div class="mid-block"></div>
+            <div class="mid-block"></div>
+            <div class="mid-block"></div>
+        </div>
+
+        <div class="bottom-section">
+            <div class="small-block"></div>
+            <div class="small-block"></div>
+            <div class="small-block"></div>
+            <div class="small-block"></div>
+        </div>
+    </div>
+
+</body>
+</html>
